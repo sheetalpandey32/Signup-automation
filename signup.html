@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="s1">
+        <h2>Account</h2>
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="8" required>
+        <button>Next</button>
+    </form>
+    <form id="s2">
+      <h2>Verify your email</h2>
+      <label for="otp">OTP</label>
+      <input id="otp" pattern="123456" required>
+      <button>Next</button>
+    </form>
+    <form id="s3">
+        <h2>Profile</h2>
+        <label for="country">Country</label>
+        <select id="country">
+            <option>India</option>
+            <option>Nepal</option>
+        </select>
+        <label>
+            <input type="checkbox" required>
+            I accept the terms and conditions.
+        </label>
+        <button>Submit</button>
+    </form>
+    <h2 id="done" hidden>Signup successful</h2>
+
+    <script>
+        const steps =['s1','s2','s3','done'] .map(id =>
+            document.getElementById(id)
+        );
+
+        steps.slice(0,3).forEach((form,i)=>
+        form.addEventListener('submit',e =>{
+            e.preventDefault();
+            form.hidden = true;
+            steps[i+1].hidden = false;
+        })
+    );
+    </script>
+</body>
+</html>
