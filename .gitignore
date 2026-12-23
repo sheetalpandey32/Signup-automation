@@ -1,1 +1,3 @@
 node_modules/
+.check-dns.js
+.test-mail.js
